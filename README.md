@@ -42,9 +42,9 @@ My motivation to make this project was to get a better understanding of how flig
 
 ## Bill of Materials
 
-The BOM below is for one board. The full component list, including footprints, part numbers, notes, INR/USD estimates and purchase links, is available in [`BOM.csv`](BOM.csv).
+The BOM below is for one board. The full component list, part numbers, footprints, notes and supplier purchase/search links are in [`BOM.csv`](BOM.csv).
 
-Currency conversion used for the estimates: **1 USD = ₹92.8591**. USD component prices are indicative conversions of the INR estimates, not live supplier prices.
+Currency conversion used: **1 USD = ₹92.8591**.
 
 | Designators / Item | Qty | Part / Value | Estimated Cost (INR) | Estimated Cost (USD) |
 |---|---:|---|---:|---:|
@@ -63,11 +63,18 @@ Currency conversion used for the estimates: **1 USD = ₹92.8591**. USD componen
 | Capacitors | 37 | Various values (see CSV for designators) | 77.00 | 0.83 |
 | Resistors | 22 | Various values (see CSV for designators) | 33.00 | 0.36 |
 | **Electronics subtotal** | **79** | **Estimated electronics cost for one board** | **4,867.00** | **52.41** |
-| PCB fabrication | 5 PCBs | JLCPCB, 4-layer FR-4, 50.15 × 46.07 mm; quoted special-offer price | 185.72 | 2.00 |
-| Shipping | 1 shipment | UPS Worldwide Express Saver to India; estimated delivery 5–7 business days | 882.16 | 9.50 |
-| **Estimated total** | — | **One board's electronics BOM + fabrication quote for five PCBs + shipping** | **5,934.88** | **63.91** |
+| PCB fabrication | 5 PCBs | JLCPCB, 4-layer FR-4, 50.15 × 46.07 mm | 185.72 | 2.00 |
+| UPS shipping | 1 shipment | UPS Worldwide Express Saver to India, 5–7 business days | 882.16 | 9.50 |
+| Estimated BCD | 1 | 10% of USD 11.50 assessable value | 106.79 | 1.15 |
+| Estimated SWS | 1 | 10% of BCD | 10.68 | 0.12 |
+| Estimated IGST | 1 | 18% of assessable value + BCD + SWS | 213.36 | 2.30 |
+| **Estimated project total** | — | **One electronics BOM + five PCBs + shipping + estimated import taxes** | **6,265.71** | **67.48** |
 
-The PCB fabrication and shipping amounts are from the displayed JLCPCB quote. The combined estimate does not include taxes, import duties, assembly labour, tools or additional checkout charges. Actual component prices, exchange rates and shipping charges may vary.
+The JLCPCB quote shown was USD 2.00 for five 4-layer FR-4 PCBs and USD 9.50 for UPS Worldwide Express Saver shipping to India.
+
+**Import-tax estimate:** The tax allowance uses the Mumbai Customs guidance for a personal courier import under CTH 9804: BCD 10%, SWS 10% of BCD, and IGST 18% on the assessable value plus BCD and SWS. The estimate applies 30.98% to an assumed assessable value of USD 11.50 (PCB fabrication plus freight). See the [Mumbai Customs courier-import duty guidance](https://mumbaicustomszone3.gov.in/apsc-ict-faq). Customs may classify or assess the shipment differently. Courier clearance/handling fees, any additional levy, and taxes on component purchases (where applicable) are not included.
+
+Component USD prices are indicative conversions of the INR estimates, not live supplier quotes. Search links in the CSV are not final part selections where the original BOM lacks exact manufacturer part numbers or electrical ratings. Confirm voltage ratings, tolerances, package dimensions, current ratings, footprints and schematic values before ordering.
 
 ## Assembly
 
