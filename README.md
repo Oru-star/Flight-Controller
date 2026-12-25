@@ -32,6 +32,14 @@ My motivation to make this project was to get a better understanding of how flig
 
 ![Back case](IMAGES/BACK-CASE.PNG)
 
+### PCB Front
+
+![PCB Front](IMAGES/PCB-FRONT.png)
+
+### PCB Back
+
+![PCB Back](IMAGES/PCB-BACK.png)
+
 ## Bill of Materials
 
 The BOM below is for one board. The full list, including footprints, part numbers and notes, is available in [`BOM.csv`](BOM.csv).
