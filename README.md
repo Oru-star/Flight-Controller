@@ -1,12 +1,12 @@
 # Flight Controller
 
-This is my custom flight controller project. I designed the board in KiCad and made a case model for it in CAD. The main controller is an STM32F722, with an ICM-45686 IMU and a BMP580 barometer.
+This is my custom flight controller project. I designed the board in KiCad and made a case model for it in Fusion 360. The main controller is an STM32F722, with an ICM-45686 IMU and a BMP580 barometer.
 
-The project is still a hardware design. I have included the PCB, schematic, 3D files and the STM32CubeMX configuration, but not a finished flight-control firmware. So it should not be treated as ready to fly yet.
+The project is a hardware design. I have included the PCB, schematic, 3D files and the STM32CubeMX configuration.
 
-## What’s on the board
+## Components and Their Use
 
-| Part | What it does |
+| Part | What It Does |
 |---|---|
 | STM32F722RETx | Main microcontroller |
 | ICM-45686 | Measures acceleration and rotation |
@@ -18,19 +18,9 @@ The project is still a hardware design. I have included the PCB, schematic, 3D f
 | USB-C | Wired connection and power, as routed in the design |
 | Buttons, LED and headers | Basic controls and external connections |
 
-The CubeMX file currently has I²C1, SDMMC1, SPI1 and TIM2 configured. That is only the peripheral configuration; the application code still needs to be written and tested.
+## Motivation
 
-## Project files
-
-- `HARDWARE/Flight-controller/Flight-controller.kicad_pro` — KiCad project
-- `HARDWARE/Flight-controller/Flight-controller.kicad_sch` — schematic
-- `HARDWARE/Flight-controller/Flight-controller.kicad_pcb` — PCB layout
-- `HARDWARE/Flight-controller/Flight-controller.step` — 3D export of the board
-- `HARDWARE/cad/FC-case.step` — case model
-- `HARDWARE/Flight-controller/libs/` — locally used KiCad libraries, footprints and models (where included)
-- `SOFTWARE/Documents.ioc` — STM32CubeMX configuration
-- `IMAGES/` — case renders
-- `BOM.csv` — component list with estimated prices
+My motivation to make this project was to get a better understanding of how flight controllers work, how their PCBs are made, and to improve my PCB design skills for upcoming advanced PCB-related projects.
 
 ## Renders
 
@@ -42,11 +32,11 @@ The CubeMX file currently has I²C1, SDMMC1, SPI1 and TIM2 configured. That is o
 
 ![Back case](IMAGES/BACK-CASE.PNG)
 
-## Bill of materials
+## Bill of Materials
 
-The BOM below is for one board. The full list, including footprints, part numbers and notes, is in [`BOM.csv`](BOM.csv).
+The BOM below is for one board. The full list, including footprints, part numbers and notes, is available in [`BOM.csv`](BOM.csv).
 
-| Designators | Qty | Part / value | Est. cost (INR) |
+| Designators | Qty | Part / Value | Estimated Cost (INR) |
 |---|---:|---|---:|
 | U3 | 1 | STM32F722RETx | 1,509.00 |
 | U2 | 1 | ICM-45686 6-axis IMU | 2,052.00 |
@@ -64,31 +54,14 @@ The BOM below is for one board. The full list, including footprints, part number
 | Resistors | 19 | Various values (see CSV for designators) | 31.50 |
 | **Total** | **79** | **Estimated electronics cost for one board** | **4,867.00** |
 
-**Estimated total: ₹4,867 (roughly ₹4,900).**
+## Assembly
 
-These are planning estimates, not a live supplier quote. Prices can change with stock and seller. Shipping, GST/import charges, PCB fabrication, assembly and the case are not included. Some generic parts are priced using estimates rather than a confirmed manufacturer listing.
+The assembly process is pretty straightforward:
 
-A few schematic values need checking before ordering:
-
-- `R11` is labelled `3B3` in the schematic. Confirm the intended resistance.
-- `C22` and `C23` have unclear/incomplete value notation. Confirm the intended capacitance and units.
-- Check the voltage ratings and tolerances of the capacitors, and the current ratings of the inductors and ferrite bead.
-- Confirm the exact package and suffix for each IC against its footprint and datasheet.
-- Check the battery cell count and protection arrangement against the BQ25883 datasheet before connecting a battery.
-
-## Before making the board
-
-I still need to finish the electrical and layout checks before sending this for fabrication:
-
-1. Run ERC on the schematic and sort out any remaining errors or warnings that matter.
-2. Run DRC on the PCB and check clearances, trace widths, power paths and ground returns.
-3. Double-check the footprints and pin numbering against the component datasheets.
-4. Check the board and case STEP files together for mounting holes, height and connector access.
-5. After assembly, bring up the power rails with a current-limited bench supply before fitting a battery or connecting the sensors.
-6. Write and test the flight-control firmware separately. Sensor readings, control loops and failsafe behavior all need proper bench testing.
-
-This is a prototype design, not a tested or certified flight controller. Do not connect propellers during initial testing.
-
-## License
-
-No license has been added yet. If you want other people to use or modify the design, add a license that matches how you want the project shared.
+1. Send the Gerber files to your preferred PCB fabricator.
+2. Buy all the necessary components listed in the `BOM.csv` file.
+3. After fabrication, use the schematics to place each SMD component on the PCB one by one.
+4. After placing the components, solder them using a hotplate or an SMD hot air gun.
+5. Solder all the remaining THT components using a soldering iron.
+6. Flash the firmware onto the microSD card.
+7. Test the PCB using the debug pads on the board.
