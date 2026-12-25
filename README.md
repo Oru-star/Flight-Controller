@@ -42,9 +42,11 @@ My motivation to make this project was to get a better understanding of how flig
 
 ## Bill of Materials
 
-The BOM below is for one board. The full list, including footprints, part numbers, notes and INR/USD estimates, is available in [`BOM.csv`](BOM.csv).
+The BOM below is for one board. The full component list, including footprints, part numbers, notes, INR/USD estimates and purchase links, is available in [`BOM.csv`](BOM.csv).
 
-| Designators | Qty | Part / Value | Estimated Cost (INR) | Estimated Cost (USD) |
+Currency conversion used for the estimates: **1 USD = ₹92.8591**. USD component prices are indicative conversions of the INR estimates, not live supplier prices.
+
+| Designators / Item | Qty | Part / Value | Estimated Cost (INR) | Estimated Cost (USD) |
 |---|---:|---|---:|---:|
 | U3 | 1 | STM32F722RETx | 1,509.00 | 16.25 |
 | U2 | 1 | ICM-45686 6-axis IMU | 2,052.00 | 22.10 |
@@ -60,36 +62,12 @@ The BOM below is for one board. The full list, including footprints, part number
 | L1–L3, FB1 | 4 | Inductors and ferrite bead | 55.00 | 0.59 |
 | Capacitors | 37 | Various values (see CSV for designators) | 77.00 | 0.83 |
 | Resistors | 22 | Various values (see CSV for designators) | 33.00 | 0.36 |
-| **Total** | **79** | **Estimated electronics cost for one board** | **4,867.00** | **52.41** |
+| **Electronics subtotal** | **79** | **Estimated electronics cost for one board** | **4,867.00** | **52.41** |
+| PCB fabrication | 5 PCBs | JLCPCB, 4-layer FR-4, 50.15 × 46.07 mm; quoted special-offer price | 185.72 | 2.00 |
+| Shipping | 1 shipment | UPS Worldwide Express Saver to India; estimated delivery 5–7 business days | 882.16 | 9.50 |
+| **Estimated total** | — | **One board's electronics BOM + fabrication quote for five PCBs + shipping** | **5,934.88** | **63.91** |
 
-## PCB Fabrication and Shipping
-
-The JLCPCB online quote shown for this project is:
-
-| Item | Quote |
-|---|---:|
-| PCB material | FR-4 |
-| PCB layers | 4 |
-| Board dimensions | 50.15 × 46.07 mm |
-| PCB quantity | 5 |
-| PCB fabrication (quoted special-offer price) | $2.00 |
-| UPS Worldwide Express Saver shipping to India | $9.50 |
-| **PCB fabrication + shipping** | **$11.50** |
-
-The quote shows an estimated delivery time of 5–7 business days for the selected UPS shipping method. The fabrication price is the displayed quote and may change with order options, promotions, taxes or checkout adjustments.
-
-## Estimated Project Cost
-
-The following combines the electronics BOM for **one board** with the displayed JLCPCB quote for **five PCBs**. It does not include taxes, import duties, assembly labour, tools or any additional charges.
-
-| Cost Item | INR | USD |
-|---|---:|---:|
-| Electronics BOM (one board) | ₹4,867.00 | $52.41 |
-| PCB fabrication (5 boards) | ₹185.72 | $2.00 |
-| Shipping | ₹882.16 | $9.50 |
-| **Combined estimate** | **₹5,934.88** | **$63.91** |
-
-*Currency conversion used for this estimate: 1 USD = ₹92.8591. USD BOM values are indicative conversions of the INR estimates, not live supplier prices. Actual checkout and component prices may vary.*
+The PCB fabrication and shipping amounts are from the displayed JLCPCB quote. The combined estimate does not include taxes, import duties, assembly labour, tools or additional checkout charges. Actual component prices, exchange rates and shipping charges may vary.
 
 ## Assembly
 
